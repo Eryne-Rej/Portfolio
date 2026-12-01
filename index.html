@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111524" />
+    <title>Portfolio — Eryne Rejas</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="next-preview" aria-hidden="true">
+      <span>à propos</span>
+    </div>
+
+    <main id="app">
+      <section class="screen home-screen is-active" data-page="home" aria-label="Accueil">
+        <header class="brand home-brand">Eryne Rejas</header>
+        <button class="portfolio-entry" type="button" aria-label="Afficher mon portfolio">
+          <span class="entry-title">voir mon portfolio</span>
+          <span class="entry-subtitle">(clique droit pour le faire apparaître)</span>
+        </button>
+      </section>
+
+      <section class="screen portfolio-screen" data-page="about" aria-label="À propos">
+        <aside class="sidebar">
+          <div class="brand">Eryne Rejas</div>
+          <nav class="main-nav" aria-label="Navigation principale">
+            <button type="button" class="nav-item learning" data-go="about">
+              <span>En train<br />d'apprendre</span>
+              <span>J'apprend à<br />coder avec<br />envie et<br />ambition</span>
+            </button>
+            <button type="button" class="nav-item active" data-go="about">à propos<br />de moi</button>
+            <button type="button" class="nav-item" data-go="projects">projet</button>
+            <button type="button" class="nav-item" data-go="contact">contact</button>
+          </nav>
+        </aside>
+
+        <article class="content-panel about-panel">
+          <p class="about-copy">
+            <span>gros</span>
+            <span>paragraphe</span>
+            <span>a mon sujet</span>
+          </p>
+        </article>
+      </section>
+
+      <section class="screen portfolio-screen" data-page="projects" aria-label="Projets">
+        <aside class="sidebar">
+          <div class="brand">Eryne Rejas</div>
+          <nav class="main-nav" aria-label="Navigation principale">
+            <button type="button" class="nav-item learning" data-go="about">
+              <span>En train<br />d'apprendre</span>
+              <span>J'apprend à<br />coder avec<br />envie et<br />ambition</span>
+            </button>
+            <button type="button" class="nav-item" data-go="about">à propos<br />de moi</button>
+            <button type="button" class="nav-item active" data-go="projects">projet</button>
+            <button type="button" class="nav-item" data-go="contact">contact</button>
+          </nav>
+        </aside>
+
+        <article class="content-panel projects-panel" aria-label="Liste des projets">
+          <div class="projects-rail">
+            <article class="project-card" data-project="0">
+              <div class="project-media"></div>
+              <div class="project-info">
+                <h2>Titre du projet</h2>
+                <p>description du projet</p>
+              </div>
+            </article>
+            <article class="project-card" data-project="1">
+              <div class="project-media"></div>
+              <div class="project-info">
+                <h2>Titre du projet</h2>
+                <p>description du projet</p>
+              </div>
+            </article>
+            <article class="project-card" data-project="2">
+              <div class="project-media"></div>
+              <div class="project-info">
+                <h2>Titre du projet</h2>
+                <p>description du projet</p>
+              </div>
+            </article>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen portfolio-screen" data-page="contact" aria-label="Contact">
+        <aside class="sidebar">
+          <div class="brand">Eryne Rejas</div>
+          <nav class="main-nav" aria-label="Navigation principale">
+            <button type="button" class="nav-item learning" data-go="about">
+              <span>En train<br />d'apprendre</span>
+              <span>J'apprend à<br />coder avec<br />envie et<br />ambition</span>
+            </button>
+            <button type="button" class="nav-item" data-go="about">à propos<br />de moi</button>
+            <button type="button" class="nav-item" data-go="projects">projet</button>
+            <button type="button" class="nav-item active" data-go="contact">contact</button>
+          </nav>
+        </aside>
+
+        <article class="content-panel contact-panel">
+          <p>contact</p>
+          <a href="mailto:eryne.rejas@example.com">eryne.rejas@example.com</a>
+        </article>
+      </section>
+    </main>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
