@@ -15,7 +15,9 @@ function setPage(page) {
     screen.classList.toggle("is-active", screen.dataset.page === page);
   });
 
+  homeScreen.classList.remove("is-transitioning");
   document.body.classList.toggle("home-active", page === "home");
+  document.body.classList.remove("drop-transitioning");
 
   if (page === "projects") {
     requestAnimationFrame(() => setActiveProject(activeProject));
@@ -49,14 +51,17 @@ document.addEventListener("mousemove", (event) => {
   }
 });
 
-document.addEventListener("contextmenu", (event) => {
-  event.preventDefault();
-  if (document.body.classList.contains("home-active")) {
-    setPage("about");
-  }
-});
+homeScreen.addEventListener("click", (event) => {
+  if (!document.body.classList.contains("home-active") || homeScreen.classList.contains("is-transitioning")) return;
 
-entry.addEventListener("click", () => setPage("about"));
+  homeScreen.style.setProperty("--drop-x", `${event.clientX}px`);
+  homeScreen.style.setProperty("--drop-y", `${event.clientY}px`);
+  homeScreen.classList.add("is-transitioning");
+  document.body.classList.add("drop-transitioning");
+
+  const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
+  window.setTimeout(() => setPage("about"), duration);
+});
 entry.addEventListener("mouseenter", () => {
   preview.classList.add("visible");
 });

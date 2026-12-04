@@ -114,9 +114,42 @@ body.home-active .cursor-dot {
   --glow-size: 220px;
   display: grid;
   place-items: center;
+  isolation: isolate;
   background:
     radial-gradient(circle 170px at var(--mouse-x) var(--mouse-y), rgba(64, 72, 108, 0.78), transparent 100%),
     linear-gradient(135deg, #070a16 0%, #101626 58%, #656b7d 100%);
+}
+
+.home-screen::after {
+  content: "";
+  position: fixed;
+  z-index: 4;
+  left: var(--drop-x, 50%);
+  top: var(--drop-y, 50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #070a16 0%, #111625 58%, #626879 100%);
+  box-shadow: 0 0 0 2px rgba(0, 185, 238, 0.65), 0 0 34px rgba(0, 185, 238, 0.45);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 850ms cubic-bezier(.16,.78,.28,1), opacity 120ms ease;
+}
+
+.home-screen.is-transitioning::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(100);
+}
+
+body.drop-transitioning .cursor-dot {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-screen::after {
+    transition-duration: 0.01ms;
+  }
 }
 
 .brand {
@@ -167,10 +200,11 @@ body.home-active .cursor-dot {
 
 .portfolio-screen {
   display: grid;
-  grid-template-columns: 230px 1fr;
+  grid-template-columns: 140px minmax(0, 500px);
+  justify-content: center;
   padding: 25px 20px 25px 18px;
   align-items: stretch;
-  gap: 65px;
+  gap: 72px;
   background:
     radial-gradient(circle 230px at var(--mouse-x, 70%) var(--mouse-y, 20%), rgba(58, 66, 101, 0.7), transparent 100%),
     linear-gradient(135deg, #070a16 0%, #111625 58%, #626879 100%);
@@ -178,7 +212,7 @@ body.home-active .cursor-dot {
 
 .sidebar {
   position: relative;
-  width: 160px;
+  width: 100%;
   height: 100%;
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(23, 27, 46, 0.96), rgba(19, 22, 35, 0.98));
@@ -187,14 +221,15 @@ body.home-active .cursor-dot {
 }
 
 .main-nav {
+  --nav-inset: 16px;
   position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 173px;
-  bottom: 86px;
+  left: var(--nav-inset);
+  right: var(--nav-inset);
+  top: 18%;
+  bottom: 16%;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  justify-content: space-between;
 }
 
 .nav-item {
@@ -216,10 +251,12 @@ body.home-active .cursor-dot {
 }
 
 .nav-item.learning {
-  height: 124px;
+  height: auto;
+  min-height: 124px;
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 48px;
 }
 
 .nav-item.learning span:last-child {
@@ -236,7 +273,7 @@ body.home-active .cursor-dot {
 .nav-item.active::before {
   content: "";
   position: absolute;
-  left: -16px;
+  left: calc(-1 * var(--nav-inset));
   top: -8px;
   width: 3px;
   height: 37px;
@@ -252,7 +289,7 @@ body.home-active .cursor-dot {
 }
 
 .content-panel {
-  width: min(var(--panel-width), calc(100vw - 285px));
+  width: 100%;
   height: 100%;
   min-height: 0;
   border-radius: 14px;
@@ -274,7 +311,7 @@ body.home-active .cursor-dot {
   display: flex;
   flex-direction: column;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  font-size: clamp(50px, 7.2vw, 82px);
+  font-size: clamp(25px, 7.2vw, 33px);
   line-height: 1.18;
   letter-spacing: 1px;
   font-weight: 400;
@@ -297,27 +334,30 @@ body.home-active .cursor-dot {
 }
 
 .project-card {
-  min-height: 186px;
-  height: 186px;
-  margin-bottom: 52px;
+  min-height: 160px;
+  height: 160px;
+  margin-top: 34px;
+  margin-bottom: 34px;
   display: grid;
   grid-template-columns: 196px 1fr;
   align-items: start;
   gap: 46px;
   scroll-snap-align: start;
-  opacity: 0.46;
-  filter: grayscale(0.25);
-  transform: scale(0.94);
-  transform-origin: left center;
-  transition: opacity 380ms ease, filter 380ms ease, transform 380ms ease;
+  scroll-margin-top: 12px;
+  opacity: 0.14;
+  filter: grayscale(0.8) blur(0.5px);
+  transform: scale(0.88);
+  transform-origin: center center;
+  transition: height 420ms ease, min-height 420ms ease, opacity 380ms ease, filter 380ms ease, transform 380ms ease;
 }
 
 .project-card.is-active {
-  height: 220px;
-  min-height: 220px;
+  height: clamp(300px, 45vh, 380px);
+  min-height: clamp(300px, 45vh, 380px);
   opacity: 1;
   filter: none;
   transform: scale(1);
+  z-index: 1;
 }
 
 .project-media {
@@ -330,18 +370,18 @@ body.home-active .cursor-dot {
   transition: width 380ms ease, height 380ms ease;
 }
 
+.project-image {
+  object-fit: cover;
+  background: #ffdfa5;
+}
+
 .project-card.is-active .project-media {
-  height: 168px;
-  width: 196px;
+  height: clamp(170px, 30vh, 240px);
+  width: 100%;
 }
 
 .project-info {
-  padding-top: 11px;
-}
-
-.project-card:nth-child(2) .project-info {
-  padding-top: 88px;
-  order: 2;
+  padding-top: 18px;
 }
 
 .project-card:nth-child(2) {
@@ -357,7 +397,6 @@ body.home-active .cursor-dot {
 .project-card:nth-child(2) .project-info {
   grid-column: 1;
   grid-row: 1;
-  padding-top: 88px;
 }
 
 .project-info h2,
@@ -373,6 +412,23 @@ body.home-active .cursor-dot {
 .project-info p {
   color: rgba(255, 255, 255, 0.72);
   font-size: 16px;
+}
+
+.project-card.is-active {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 28px;
+}
+
+.project-card.is-active:nth-child(2) {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+}
+
+.project-card.is-active .project-info h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+
+.project-card.is-active .project-info p {
+  font-size: 18px;
 }
 
 .contact-panel {
@@ -395,24 +451,21 @@ body.home-active .cursor-dot {
 
 @media (max-width: 900px) {
   :root {
-    --sidebar-width: 150px;
+    --sidebar-width: 140px;
   }
 
   .portfolio-screen {
-    grid-template-columns: 150px 1fr;
-    gap: 20px;
-  }
-
-  .sidebar {
-    width: 150px;
-  }
-
-  .content-panel {
-    width: calc(100vw - 205px);
+    grid-template-columns: 140px minmax(0, 500px);
+    justify-content: start;
+    gap: clamp(35px, 9vw, 68px);
   }
 
   .project-card {
     grid-template-columns: 42% 1fr;
+    gap: 20px;
+  }
+
+  .project-card.is-active {
     gap: 20px;
   }
 
@@ -422,6 +475,18 @@ body.home-active .cursor-dot {
 
   .project-card:nth-child(2) .project-media,
   .project-card:nth-child(2) .project-info {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .portfolio-screen {
+    grid-template-columns: 120px minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 20px;
+  }
+
+  .content-panel {
     width: 100%;
   }
 }
@@ -443,6 +508,7 @@ body.home-active .cursor-dot {
   }
 
   .main-nav {
+    --nav-inset: 12px;
     left: 12px;
     right: 8px;
     top: 145px;
@@ -473,6 +539,12 @@ body.home-active .cursor-dot {
   }
 
   .project-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-card:nth-child(2),
+  .project-card.is-active:nth-child(2) {
     grid-template-columns: 1fr;
   }
 
