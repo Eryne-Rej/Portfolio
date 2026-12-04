@@ -375,6 +375,18 @@ body.drop-transitioning .cursor-dot {
   background: #ffdfa5;
 }
 
+.quiz-illustration {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 185, 238, 0.38);
+  background: linear-gradient(135deg, #102438, #182340);
+  color: var(--cyan);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(0, 185, 238, 0.35);
+}
+
 .project-card.is-active .project-media {
   height: clamp(170px, 30vh, 240px);
   width: 100%;
@@ -412,6 +424,17 @@ body.drop-transitioning .cursor-dot {
 .project-info p {
   color: rgba(255, 255, 255, 0.72);
   font-size: 16px;
+}
+
+.project-link {
+  display: block;
+  margin-top: 12px;
+  color: var(--cyan);
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-underline-offset: 3px;
 }
 
 .project-card.is-active {
